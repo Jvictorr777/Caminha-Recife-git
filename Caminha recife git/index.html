@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CaminhaRecife — Calçadas acessíveis, cidade para todos</title>
+<style>
+:root{--bg:#f4f8fb;--sf:#fff;--ink:#14213d;--mu:#5b6b82;--ln:#d9e3ee;--br:#04567f;--bi:#fff;--go:#15803d;--wa:#d97706;--bd:#dc2626;--hero:#04567f;--map:#d8e6fa;--road:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1622;--sf:#14233a;--ink:#e8eef6;--mu:#9fb1c9;--ln:#26395a;--br:#5fb4e6;--bi:#06243a;--go:#4ade80;--wa:#fbbf24;--bd:#f87171;--hero:#073a58;--map:#1c3354;--road:#2a4468}}
+:root[data-theme="dark"]{--bg:#0c1622;--sf:#14233a;--ink:#e8eef6;--mu:#9fb1c9;--ln:#26395a;--br:#5fb4e6;--bi:#06243a;--go:#4ade80;--wa:#fbbf24;--bd:#f87171;--hero:#073a58;--map:#1c3354;--road:#2a4468}
+*{box-sizing:border-box}html{height:100%;scroll-behavior:smooth;scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:16px/1.6 "Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif}
+a,button,select,input,textarea{font:inherit;color:inherit}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--sf);z-index:30}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--sf);border-bottom:1px solid var(--ln);display:flex;align-items:center;gap:10px;padding:10px 16px}
+.logo{font-weight:800;color:var(--br);text-decoration:none;font-size:1.15rem;white-space:nowrap}
+nav{margin-left:auto;display:flex;gap:2px;overflow-x:auto}
+nav a{text-decoration:none;padding:7px 11px;border-radius:8px;white-space:nowrap;font-size:.92rem}
+nav a.on{background:var(--br);color:var(--bi);font-weight:700}
+#th{border:1px solid var(--ln);background:var(--bg);border-radius:8px;padding:6px 10px;cursor:pointer}
+:focus-visible{outline:3px solid var(--wa);outline-offset:2px}
+main{max-width:1000px;margin:0 auto;padding:0 16px}
+section{padding:56px 0 8px}
+h1{font-size:clamp(2.1rem,6vw,3.4rem);line-height:1.08;margin:0 0 14px}
+h2{font-size:clamp(1.6rem,4vw,2.2rem);margin:0 0 6px;color:var(--br)}
+h3{margin:0 0 4px}
+.lead{color:var(--mu);font-size:1.1rem;max-width:62ch;margin:0 0 22px}
+.hero{margin-top:20px;background:var(--hero);color:#fff;border-radius:22px;padding:56px 24px 40px;text-align:center}
+.hero p{max-width:56ch;margin:0 auto 24px;color:#d6e8f4;font-size:1.1rem}
+.hs{display:flex;flex-wrap:wrap;gap:24px;justify-content:center;margin-top:34px;color:#d6e8f4}
+.hs b{display:block;font-size:1.9rem;color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.btn{display:inline-block;border:0;border-radius:10px;padding:12px 20px;font-weight:700;cursor:pointer;text-decoration:none;background:var(--go);color:#fff}
+.btn.w{background:#fff;color:#04567f}.btn.b{background:var(--br);color:var(--bi)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:18px}
+.card p{margin:0;color:var(--mu)}.ico{font-size:1.7rem;display:block;margin-bottom:4px}
+.call{margin-top:20px;padding:14px 18px;border-left:5px solid var(--bd);background:var(--sf);border-radius:8px;font-weight:700}
+.call.g{border-color:var(--go)}
+.tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.tabs button,.chip{border:1px solid var(--ln);background:var(--sf);padding:8px 16px;border-radius:999px;cursor:pointer}
+.tabs button[aria-selected="true"],.chip[aria-pressed="true"]{background:var(--br);color:var(--bi);border-color:var(--br);font-weight:700}
+.panel{display:none}.panel.on{display:block}
+.split{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+label{display:block;font-weight:700;margin:12px 0 4px}
+select,input[type=text],input[type=email],input[type=tel],textarea{width:100%;padding:10px;border-radius:8px;border:1px solid var(--ln);background:var(--bg)}
+.seg{display:flex;gap:8px;flex-wrap:wrap}.seg button{flex:1;min-width:80px;padding:9px;border-radius:8px;border:1px solid var(--ln);background:var(--bg);cursor:pointer}
+.seg button[aria-pressed="true"]{border-color:var(--br);box-shadow:0 0 0 2px var(--br);font-weight:700}
+.map{position:relative;height:260px;border-radius:16px;background:var(--map);border:1px solid var(--ln);overflow:hidden}
+.map::before,.map::after{content:"";position:absolute;background:var(--road)}
+.map::before{left:0;right:0;top:46%;height:14px;transform:rotate(-4deg)}.map::after{top:0;bottom:0;left:40%;width:14px;transform:rotate(6deg)}
+.dot{position:absolute;width:22px;height:22px;border-radius:50%;border:3px solid #fff;cursor:pointer;padding:0;z-index:2;transform:translate(-50%,-50%)}
+.dot.sel{outline:3px solid var(--ink);transform:translate(-50%,-50%) scale(1.25)}
+.big{font-size:3rem;font-weight:800;line-height:1}
+.bar{height:10px;border-radius:6px;background:var(--ln);overflow:hidden;margin:6px 0 2px}.bar i{display:block;height:100%;transition:width .4s}
+.ok{background:var(--sf);border:2px solid var(--go);border-radius:14px;padding:16px;margin-top:14px}
+.tl{list-style:none;margin:10px 0 0;padding:0}.tl li{padding:4px 0 4px 26px;position:relative;color:var(--mu)}
+.tl li::before{content:"○";position:absolute;left:0}.tl li.d{color:var(--ink)}.tl li.d::before{content:"●";color:var(--go)}
+.stats{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:18px}
+.stat b{font-size:1.8rem;display:block}.stat span{color:var(--mu)}
+.list{display:grid;gap:8px;margin-top:12px}
+.item{display:flex;gap:10px;align-items:center;background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:10px 12px;cursor:pointer;width:100%;text-align:left}
+.item.sel{border-color:var(--br);box-shadow:0 0 0 2px var(--br)}.item small{display:block;color:var(--mu)}
+.pill{margin-left:auto;font-size:.8rem;font-weight:700;padding:2px 10px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));counter-reset:s}
+.steps li{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:16px;text-align:center;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:42px;height:42px;margin:0 auto 10px;border-radius:50%;background:var(--go);color:#fff;font-weight:800}
+.steps span{display:block;color:var(--mu);font-size:.95rem}
+.note{color:var(--mu);font-size:.9rem;margin-top:10px}
+.err{color:var(--bd);font-weight:700;margin:8px 0 0}
+label.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin-top:14px}
+label.chk input{margin-top:5px;width:18px;height:18px;flex:none}
+.lnk{background:none;border:0;padding:0;text-decoration:underline;cursor:pointer;color:var(--mu)}
+.cta{margin:56px 0 0;background:var(--hero);color:#fff;border-radius:22px;padding:40px 24px;text-align:center}
+footer{margin-top:48px;text-align:center;color:var(--mu);padding:24px 16px calc(24px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--ln)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#inicio">♿ CaminhaRecife</a>
+  <nav aria-label="Principal">
+    <a href="#problema">Problema</a><a href="#solucao">Solução</a><a href="#cidadao">Cidadão</a><a href="#prefeitura">Prefeitura</a><a href="#como">Como funciona</a><a href="#beneficios">Benefícios</a>
+  </nav>
+  <button id="th" aria-label="Alternar tema claro e escuro">🌓</button>
+</header>
+<main>
+<div class="hero" id="inicio">
+  <h1>Calçadas acessíveis,<br>cidade para todos</h1>
+  <p>Plataforma para mapear problemas nas calçadas do Recife, encontrar rotas acessíveis e ajudar a Prefeitura a priorizar melhorias.</p>
+  <div class="row"><a class="btn" href="#cidadao">Testar o protótipo</a><a class="btn w" href="#prefeitura">Ver painel da Prefeitura</a></div>
+  <div class="hs"><div><b>3 min</b>para registrar um problema</div><div><b>100%</b>acompanhável pelo cidadão</div><div><b>1 mapa</b>para toda a gestão</div></div>
+</div>
+
+<section id="problema">
+  <h2>O problema</h2>
+  <p class="lead">Calçadas irregulares limitam o direito de ir e vir de quem mais depende delas.</p>
+  <div class="grid">
+    <div class="card"><span class="ico">🕳️</span><h3>Buracos</h3><p>Risco de quedas e acidentes.</p></div>
+    <div class="card"><span class="ico">🚧</span><h3>Obstáculos</h3><p>Postes, lixeiras e objetos bloqueando a passagem.</p></div>
+    <div class="card"><span class="ico">♿</span><h3>Falta de acessibilidade</h3><p>Ausência de piso tátil e rampas de rebaixamento.</p></div>
+    <div class="card"><span class="ico">🔎</span><h3>Fiscalização difícil</h3><p>Milhares de trechos para monitorar.</p></div>
+  </div>
+  <p class="call">Impacto: exclusão urbana, acidentes e dificuldade de acesso a serviços e comércio.</p>
+</section>
+
+<section id="solucao">
+  <h2>A solução</h2>
+  <p class="lead">O CaminhaRecife conecta o cidadão à gestão pública em um único fluxo.</p>
+  <div class="grid">
+    <div class="card"><span class="ico">📍</span><h3>Mapeamento</h3><p>Registro de problemas com foto e localização.</p></div>
+    <div class="card"><span class="ico">🧭</span><h3>Rotas acessíveis</h3><p>Caminhos mais seguros para cada perfil de mobilidade.</p></div>
+    <div class="card"><span class="ico">🏛️</span><h3>Gestão pública</h3><p>Priorização dos pontos críticos com dados.</p></div>
+    <div class="card"><span class="ico">✅</span><h3>Acompanhamento</h3><p>Protocolo e status até a resolução.</p></div>
+  </div>
+  <p class="call g">Tecnologia + participação cidadã + acessibilidade</p>
+</section>
+
+<section id="cidadao">
+  <h2>Protótipo: Cidadão</h2>
+  <p class="lead">Experimente de verdade: faça seu cadastro, depois denuncie um problema ou veja a nota de uma rota.</p>
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-p="t0" id="t0b">👤 Cadastro</button>
+    <button role="tab" aria-selected="false" data-p="t1" id="t1b">🔒 Denunciar</button>
+    <button role="tab" aria-selected="false" data-p="t2">🧭 Rota acessível</button>
+  </div>
+  <div class="panel on" id="t0"><div class="split">
+    <div>
+      <div class="card" id="cf">
+        <h3>Crie seu cadastro</h3>
+        <p class="note" style="margin-top:0">É rápido e necessário antes de relatar um problema.</p>
+        <p class="err" id="cm" role="alert" hidden></p>
+        <label for="cnome">Nome completo</label>
+        <input type="text" id="cnome" autocomplete="name" placeholder="Ex.: Maria da Silva">
+        <label for="cmail">E-mail</label>
+        <input type="email" id="cmail" autocomplete="email" placeholder="voce@exemplo.com">
+        <label for="ctel">Telefone / WhatsApp (opcional)</label>
+        <input type="tel" id="ctel" autocomplete="tel" placeholder="(81) 99999-9999">
+        <label for="cbairro">Bairro onde mora</label>
+        <select id="cbairro"><option value="">Selecione…</option><option>Boa Viagem</option><option>Boa Vista</option><option>Santo Antônio</option><option>Santo Amaro</option><option>Pina</option><option>Casa Forte</option><option>Madalena</option><option>Várzea</option><option>Ibura</option><option>Outro</option></select>
+        <label id="cpl">Você é</label>
+        <div class="seg" role="group" aria-labelledby="cpl" id="cperfil">
+          <button aria-pressed="true">Cidadão</button><button aria-pressed="false">Pessoa com deficiência</button><button aria-pressed="false">Idoso</button><button aria-pressed="false">Acompanhante</button>
+        </div>
+        <label class="chk"><input type="checkbox" id="cok"><span>Concordo em usar meus dados para acompanhar as ocorrências que eu registrar (LGPD).</span></label>
+        <button class="btn b" id="creg" style="margin-top:14px;width:100%">Cadastrar e continuar</button>
+      </div>
+      <div class="ok" id="co" hidden>
+        <h3>✅ Cadastro concluído</h3>
+        <p style="margin:0">Olá, <b id="cn"></b>! Agora você já pode relatar problemas na cidade.</p>
+        <div class="row" style="justify-content:flex-start;margin-top:12px"><button class="btn" id="cgo">Relatar um problema</button></div>
+        <p class="note"><button class="lnk" id="cout">Sair / trocar de cadastro</button></p>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Por que se cadastrar?</h3>
+      <ul class="tl" style="margin-top:8px"><li class="d">Receba um protocolo vinculado a você</li><li class="d">Acompanhe o status até a resolução</li><li class="d">A Prefeitura pode pedir mais detalhes se precisar</li></ul>
+      <p class="note">Protótipo: os dados ficam apenas neste navegador e não são enviados a lugar nenhum.</p>
+    </div>
+  </div></div>
+  <div class="panel" id="t1"><div class="split">
+    <div class="card">
+      <p class="note" id="who" style="margin:0"></p>
+      <label for="tipo">Tipo de problema</label>
+      <select id="tipo"><option>Buraco</option><option>Obstáculo na passagem</option><option>Sem rebaixamento</option><option>Sem piso tátil</option></select>
+      <label for="end">Onde fica?</label>
+      <input type="text" id="end" placeholder="Ex.: Rua da Aurora, em frente ao nº 120">
+      <label id="gl">Gravidade</label>
+      <div class="seg" role="group" aria-labelledby="gl" id="grav">
+        <button aria-pressed="false">Baixa</button><button aria-pressed="true">Média</button><button aria-pressed="false">Alta</button>
+      </div>
+      <label for="desc">Descrição (opcional)</label>
+      <textarea id="desc" rows="3"></textarea>
+      <p class="note">📷 Foto e localização GPS seriam anexadas automaticamente no app.</p>
+      <button class="btn b" id="send" style="margin-top:10px;width:100%">Enviar denúncia</button>
+    </div>
+    <div>
+      <div class="card" id="empty"><h3>Acompanhamento</h3><p>Envie uma denúncia para gerar um protocolo e ver o status.</p></div>
+      <div class="ok" id="res" hidden>
+        <h3>✅ Denúncia registrada</h3>
+        <p id="prot" style="margin:0"></p>
+        <ul class="tl" id="tl"><li class="d">Recebida</li><li>Em análise</li><li>Em atendimento</li><li>Resolvida</li></ul>
+        <button class="btn" id="adv" style="margin-top:12px">Simular próximo status</button>
+      </div>
+    </div>
+  </div></div>
+  <div class="panel" id="t2"><div class="split">
+    <div class="card">
+      <label id="pl">Seu perfil</label>
+      <div class="seg" role="group" aria-labelledby="pl" id="perfil">
+        <button aria-pressed="true" data-i="0">Cadeirante</button><button aria-pressed="false" data-i="1">Visão baixa</button><button aria-pressed="false" data-i="2">Idoso</button>
+      </div>
+      <label id="rl">Trajeto</label>
+      <div class="seg" role="group" aria-labelledby="rl" id="rota">
+        <button aria-pressed="true" data-i="0">Via Boa Viagem</button><button aria-pressed="false" data-i="1">Via Centro</button>
+      </div>
+      <p class="note">Notas ilustrativas, calculadas a partir de dados fictícios.</p>
+    </div>
+    <div class="card">
+      <div class="big" id="sc" style="color:var(--go)">92%</div><div>acessível para este perfil</div>
+      <div class="bar"><i id="scb" style="width:92%;background:var(--go)"></i></div>
+      <div id="ck" style="margin-top:12px"></div>
+    </div>
+  </div></div>
+</section>
+
+<section id="prefeitura">
+  <h2>Protótipo: Prefeitura</h2>
+  <p class="lead">Filtre as ocorrências e veja onde agir primeiro. Dados fictícios de demonstração.</p>
+  <div class="stats">
+    <div class="card stat"><b id="s0">0</b><span>ocorrências</span></div>
+    <div class="card stat"><b id="s1">0</b><span>críticas</span></div>
+    <div class="card stat"><b id="s2">0</b><span>em atendimento</span></div>
+    <div class="card stat"><b id="s3">0</b><span>resolvidas</span></div>
+  </div>
+  <div class="row" id="flt" style="justify-content:flex-start;margin-bottom:14px">
+    <button class="chip" aria-pressed="true" data-f="all">Todas</button><button class="chip" aria-pressed="false" data-f="0">Urgentes</button><button class="chip" aria-pressed="false" data-f="1">Altas</button><button class="chip" aria-pressed="false" data-f="2">Em andamento</button>
+  </div>
+  <div class="split">
+    <div><div class="map" id="map"></div><p class="note" id="mn">Toque em um ponto ou item para ver detalhes.</p></div>
+    <div><h3>Prioridade por bairro</h3><div class="list" id="ls"></div></div>
+  </div>
+</section>
+
+<section id="como">
+  <h2>Como funciona</h2>
+  <p class="lead">Do registro à solução, em cinco passos.</p>
+  <ol class="steps">
+    <li><b>Cidadão registra</b><span>o problema</span></li><li><b>Sistema analisa</b><span>local e gravidade</span></li><li><b>Prefeitura prioriza</b><span>pontos críticos</span></li><li><b>Equipe repara</b><span>o trecho</span></li><li><b>Cidadão acompanha</b><span>a solução</span></li>
+  </ol>
+</section>
+
+<section id="beneficios">
+  <h2>Benefícios</h2>
+  <div class="grid">
+    <div class="card"><span class="ico">♿</span><h3>Inclusão</h3><p>Mais autonomia para pessoas com deficiência e mobilidade reduzida.</p></div>
+    <div class="card"><span class="ico">🛡️</span><h3>Segurança</h3><p>Menos riscos e trechos perigosos identificados.</p></div>
+    <div class="card"><span class="ico">📊</span><h3>Eficiência</h3><p>Recursos públicos onde há maior impacto.</p></div>
+    <div class="card"><span class="ico">🤝</span><h3>Participação</h3><p>O cidadão acompanha a transformação da cidade.</p></div>
+  </div>
+</section>
+
+<div class="cta"><h2 style="color:#fff">Uma cidade mais acessível começa pelo caminho.</h2><div class="row" style="margin-top:14px"><a class="btn" href="#cidadao">Testar agora</a></div></div>
+</main>
+<footer>CaminhaRecife · Calçadas acessíveis, cidade para todos · Protótipo com dados fictícios.</footer>
+
+<script>
+(function(){
+  var $=function(s,c){return(c||document).querySelector(s)},$$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+  // tema
+  $("#th").onclick=function(){var d=document.documentElement,dark=d.dataset.theme?d.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;d.dataset.theme=dark?"light":"dark"};
+  // nav ativa
+  var links=$$("nav a"),secs=links.map(function(a){return $(a.getAttribute("href"))});
+  if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)links.forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id)})})},{rootMargin:"-40% 0px -55% 0px"});secs.forEach(function(s){io.observe(s)})}
+  // abas
+  var user=null;try{user=JSON.parse(localStorage.getItem("cr_user")||"null")}catch(e){}
+  function show(id){$$(".tabs button").forEach(function(x){x.setAttribute("aria-selected",x.dataset.p===id)});$$(".panel").forEach(function(p){p.classList.toggle("on",p.id===id)})}
+  function ui(){
+    $("#cf").hidden=!!user;$("#co").hidden=!user;
+    $("#t1b").textContent=(user?"📍":"🔒")+" Denunciar";
+    $("#who").textContent=user?"Relatando como "+user.nome+" · "+user.bairro:"";
+    if(user)$("#cn").textContent=user.nome.split(" ")[0];
+  }
+  $$(".tabs button").forEach(function(b){b.onclick=function(){
+    if(b.dataset.p==="t1"&&!user){show("t0");var e=$("#cm");e.textContent="Faça seu cadastro antes de relatar um problema.";e.hidden=false;return}
+    show(b.dataset.p)}});
+  seg("#cperfil");
+  $("#creg").onclick=function(){
+    var n=$("#cnome").value.trim(),m=$("#cmail").value.trim(),b=$("#cbairro").value,e=$("#cm");
+    var msg=(n.length<5||n.split(/\s+/).length<2)?"Informe seu nome completo.":!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)?"Informe um e-mail válido.":!b?"Escolha seu bairro.":!$("#cok").checked?"Aceite o uso dos dados para continuar.":"";
+    if(msg){e.textContent=msg;e.hidden=false;return}
+    e.hidden=true;
+    var pf=$("#cperfil button[aria-pressed=true]");
+    user={nome:n,email:m,tel:$("#ctel").value.trim(),bairro:b,perfil:pf?pf.textContent:""};
+    try{localStorage.setItem("cr_user",JSON.stringify(user))}catch(x){}
+    ui();show("t1");
+  };
+  $("#cgo").onclick=function(){show("t1")};
+  $("#cout").onclick=function(){user=null;try{localStorage.removeItem("cr_user")}catch(x){}
+    $("#cm").hidden=true;ui();show("t0")};
+  ui();if(user)show("t1");
+  // segmented
+  function seg(id,cb){var g=$(id);$$("button",g).forEach(function(b,i){b.onclick=function(){$$("button",g).forEach(function(x){x.setAttribute("aria-pressed",x===b)});cb&&cb(i)}})}
+  seg("#grav");
+  // denúncia
+  var st=0,labels=["Recebida","Em análise","Em atendimento","Resolvida"];
+  $("#send").onclick=function(){
+    var n="CR-"+new Date().getFullYear()+"-"+String(Math.floor(Math.random()*90000)+10000);
+    $("#prot").textContent="Protocolo "+n+" · "+$("#tipo").value+($("#end").value?" · "+$("#end").value:"")+(user?" · registrado por "+user.nome:"");
+    st=0;draw();$("#res").hidden=false;$("#empty").hidden=true;$("#adv").disabled=false;
+  };
+  function draw(){$$("#tl li").forEach(function(l,i){l.className=i<=st?"d":""})}
+  $("#adv").onclick=function(){if(st<3){st++;draw()}if(st===3)this.disabled=true};
+  // rota
+  var P=[["Cadeirante",[96,70]],["Visão baixa",[88,60]],["Idoso",[92,78]]];
+  var C=[[["ok","Rebaixamentos em todas as esquinas"],["ok","Calçada com largura adequada"],["w","1 ponto de atenção: raiz de árvore"]],[["ok","Piso tátil contínuo"],["w","2 pontos sem piso tátil"],["ok","Semáforo sonoro no cruzamento"]],[["ok","Trechos com bancos para descanso"],["ok","Pouca inclinação"],["w","1 travessia longa"]]];
+  var pi=0,ri=0;
+  function route(){var v=P[pi][1][ri]-(ri?0:0),c=v>=85?"var(--go)":"var(--wa)";$("#sc").textContent=v+"%";$("#sc").style.color=c;$("#scb").style.width=v+"%";$("#scb").style.background=c;
+    $("#ck").innerHTML=C[pi].map(function(x){var t=ri&&x[0]==="ok"&&pi===0?x:x;return'<div style="color:'+(x[0]==="ok"?"var(--go)":"var(--wa)")+'">'+(x[0]==="ok"?"✓ ":"⚠ ")+'<span style="color:var(--ink)">'+x[1]+"</span></div>"}).join("")}
+  seg("#perfil",function(i){pi=i;route()});seg("#rota",function(i){ri=i;route()});route();
+  // prefeitura
+  var D=[["Rua do Sol","Santo Antônio",38,0,18,32],["Boa Vista","Boa Vista",21,1,48,52],["Av. Conde da Boa Vista","Boa Vista",14,2,66,20],["Rua da Aurora","Santo Amaro",9,2,82,64],["Pina","Pina",5,2,28,76]];
+  var col=["var(--bd)","var(--wa)","var(--go)"],nm=["Urgente","Alta","Em andamento"],sel=-1,fil="all";
+  function anim(el,to){var s=+el.textContent.replace(/\D/g,""),t0=performance.now();(function f(t){var p=Math.min(1,(t-t0)/700);el.textContent=Math.round(s+(to-s)*p).toLocaleString("pt-BR");if(p<1)requestAnimationFrame(f)})(t0)}
+  [1248,327,186,735].forEach(function(v,i){anim($("#s"+i),v)});
+  function render(){
+    var m=$("#map");m.innerHTML="";var l=$("#ls");l.innerHTML="";
+    D.forEach(function(d,i){
+      if(fil!=="all"&&+fil!==d[3])return;
+      var b=document.createElement("button");b.className="dot"+(i===sel?" sel":"");b.style.cssText="left:"+d[4]+"%;top:"+d[5]+"%;background:"+col[d[3]];b.setAttribute("aria-label",d[0]+", "+d[2]+" ocorrências");b.onclick=function(){pick(i)};m.appendChild(b);
+      var it=document.createElement("button");it.className="item"+(i===sel?" sel":"");it.innerHTML="<span><b>"+d[0]+"</b><small>"+d[1]+" · "+d[2]+" ocorrências</small></span><span class='pill' style='color:"+col[d[3]]+"'>"+nm[d[3]]+"</span>";it.onclick=function(){pick(i)};l.appendChild(it);
+    });
+  }
+  function pick(i){sel=i;var d=D[i];$("#mn").textContent=nm[d[3]]+": "+d[0]+" ("+d[1]+"), "+d[2]+" ocorrências."+(d[3]===0?" Recomenda-se atender primeiro.":"");render()}
+  seg("#flt",null);$$("#flt .chip").forEach(function(b){b.onclick=function(){$$("#flt .chip").forEach(function(x){x.setAttribute("aria-pressed",x===b)});fil=b.dataset.f;sel=-1;render()}});
+  render();
+})();
+</script>
+</body>
+</html>
